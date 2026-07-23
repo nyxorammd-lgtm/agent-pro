@@ -23,6 +23,22 @@ All performance optimization.
 ## Core Web Vitals
 
 ```
+❌ NEVER DO THIS:
+// Animating layout properties — causes reflows
+.element {
+  transition: width 300ms, height 300ms, margin 300ms;
+}
+
+✅ ALWAYS DO THIS:
+// Animating only transform and opacity — GPU accelerated
+.element {
+  transition: transform 300ms, opacity 300ms;
+}
+
+WHY: Layout properties trigger browser reflows (slow), transform/opacity use GPU (fast)
+```
+
+```
 LCP (Largest Contentful Paint)
 ├── Target: < 2.5 seconds
 ├── Measures: Loading performance

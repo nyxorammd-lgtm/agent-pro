@@ -22,6 +22,32 @@ All error handling in frontend, backend, database, and infrastructure layers.
 
 ## Error Classification
 
+```
+❌ NEVER DO THIS:
+try {
+  const result = await riskyOperation();
+  return result;
+} catch (error) {
+  console.log(error);  // Just logs, no recovery
+  return null;         // Caller doesn't know what happened
+}
+
+✅ ALWAYS DO THIS:
+try {
+  const result = await riskyOperation();
+  return result;
+} catch (error) {
+  if (error instanceof AppError && error.isOperational) {
+    logger.warn('Operation failed', { error, context });
+    return fallbackResult();  // Graceful degradation
+  }
+  logger.error('Unexpected error', { error });
+  throw error;  // Re-throw programmer errors
+}
+
+WHY: Operational errors need graceful handling, programmer errors need fixing
+```
+
 ### Operational vs Programmer Errors
 
 ```typescript

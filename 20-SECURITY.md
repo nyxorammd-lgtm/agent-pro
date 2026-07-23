@@ -46,6 +46,19 @@ E — Elevation of privilege → Authorization
 
 ## Secure Coding Practices
 
+```
+❌ NEVER DO THIS:
+const query = `SELECT * FROM users WHERE id = '${userId}'`;
+// SQL INJECTION — userId could be: '; DROP TABLE users; --
+
+✅ ALWAYS DO THIS:
+const user = await prisma.user.findUnique({
+  where: { id: userId },  // Parameterized — safe
+});
+
+WHY: Parameterized queries prevent SQL injection by separating code from data
+```
+
 ### Input Validation
 
 ```typescript

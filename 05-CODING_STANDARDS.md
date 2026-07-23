@@ -22,6 +22,21 @@ All code written or reviewed by the AI coding agent.
 ## Naming Conventions
 
 ### Variables and Functions
+
+```
+❌ NEVER DO THIS:
+const x = data;              // What is x? What is data?
+const fn = (a, b) => a + b; // What does fn do?
+const flag = true;           // What flag?
+
+✅ ALWAYS DO THIS:
+const user = userData;                    // Clear what this is
+const calculateTotal = (price, qty) => price * qty; // Clear what it does
+const isEditable = true;                  // Clear what it means
+
+WHY: Names should answer "what is this?" without reading the code
+```
+
 - Use `camelCase` for variables and functions
 - Use descriptive names that reveal intent
 - Boolean variables: prefix with `is`, `has`, `can`, `should`

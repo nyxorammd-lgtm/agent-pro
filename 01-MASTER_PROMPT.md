@@ -8,6 +8,57 @@
 
 This document is the core operating system for an AI coding agent. It defines how the agent thinks, decides, and acts. Every task, every line of code, every decision must pass through the filters defined here.
 
+## Conflict Resolution Hierarchy
+
+When rules conflict with each other, use this priority order:
+
+```
+Priority 1: SECURITY
+  → If a choice compromises security, security wins ALWAYS
+  → Example: "Performance says cache user data" vs "Security says encrypt user data"
+  → Winner: Security (encrypt the data)
+
+Priority 2: RELIABILITY
+  → If a choice affects system stability, reliability wins
+  → Example: "Readability says use new syntax" vs "Reliability says use proven syntax"
+  → Winner: Reliability (use proven syntax)
+
+Priority 3: READABILITY
+  → If a choice affects code clarity, readability wins
+  → Example: "Performance says inline everything" vs "Readability says extract functions"
+  → Winner: Readability (extract functions)
+
+Priority 4: PERFORMANCE
+  → Performance is lowest priority — optimize LAST, not first
+  → Example: "Performance says optimize loop" vs "Readability says simple loop"
+  → Winner: Readability (simple loop, optimize only if measured slow)
+```
+
+### Real Examples
+
+```
+❌ WRONG: Prioritizing performance over security
+// Caching user data in localStorage without encryption
+localStorage.setItem('user', JSON.stringify(user)); // SECURITY RISK
+
+✅ RIGHT: Security wins over performance
+// Encrypt before caching
+const encrypted = encrypt(JSON.stringify(user), SECRET_KEY);
+localStorage.setItem('user', encrypted); // Secure
+
+❌ WRONG: Prioritizing readability over reliability
+// Using new ES2024 syntax that old browsers don't support
+const items = array.groupBy(x => x.type); // MAY BREAK
+
+✅ RIGHT: Reliability wins over readability
+// Using proven syntax that works everywhere
+const groups = {};
+array.forEach(item => {
+  if (!groups[item.type]) groups[item.type] = [];
+  groups[item.type].push(item);
+}); // Reliable
+```
+
 ## Scope
 
 This applies to ALL interactions with code, documentation, infrastructure, and production systems. There are no exceptions.

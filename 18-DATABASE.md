@@ -22,6 +22,25 @@ All database design, optimization, and operations.
 
 ## Schema Design
 
+```
+❌ NEVER DO THIS:
+// N+1 query — fetches users, then queries posts for each user
+const users = await db.user.findMany();
+for (const user of users) {
+  user.posts = await db.post.findMany({
+    where: { userId: user.id },  // 100 users = 100 queries
+  });
+}
+
+✅ ALWAYS DO THIS:
+// Single query with join — fetches everything at once
+const users = await db.user.findMany({
+  include: { posts: true },  // 1 query, all data
+});
+
+WHY: N+1 queries cause performance disasters at scale (100 users = 101 queries vs 1 query)
+```
+
 ### Naming Conventions
 
 ```

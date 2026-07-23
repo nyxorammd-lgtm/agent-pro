@@ -22,6 +22,23 @@ All authentication and authorization systems.
 
 ## Authentication Methods
 
+```
+❌ NEVER DO THIS:
+// Storing token in localStorage (XSS vulnerable)
+localStorage.setItem('token', jwt);
+// Any XSS attack can steal this token
+
+✅ ALWAYS DO THIS:
+// Storing token in httpOnly cookie (XSS safe)
+res.cookie('token', jwt, {
+  httpOnly: true,   // JavaScript can't access
+  secure: true,     // HTTPS only
+  sameSite: 'lax',  // CSRF protection
+});
+
+WHY: httpOnly cookies are immune to XSS attacks, localStorage is not
+```
+
 ### JWT (JSON Web Tokens)
 
 ```typescript

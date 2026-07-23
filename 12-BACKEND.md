@@ -54,6 +54,23 @@ All backend development and operations.
 
 ## Server Architecture
 
+```
+❌ NEVER DO THIS:
+const app = express();
+app.listen(3000);  // No security, no logging, no error handling
+
+✅ ALWAYS DO THIS:
+const app = Fastify({ logger: true });
+await app.register(helmet);  // Security headers
+await app.register(cors);    // CORS
+await app.register(rateLimit); // Rate limiting
+app.get('/health', async () => ({ status: 'ok' })); // Health check
+process.on('SIGTERM', async () => await app.close()); // Graceful shutdown
+await app.listen({ port: 3000, host: '0.0.0.0' });
+
+WHY: Production servers need security, logging, monitoring, and graceful shutdown
+```
+
 ```typescript
 // Production-ready server setup (Fastify)
 import Fastify from 'fastify';

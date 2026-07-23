@@ -22,6 +22,34 @@ All frontend development.
 
 ## Component Architecture
 
+```
+❌ NEVER DO THIS:
+function Page() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  // 200 lines of logic, JSX, and styles in one component
+}
+
+✅ ALWAYS DO THIS:
+function Page() {
+  return (
+    <Suspense fallback={<Skeleton />}>
+      <UserProfile />
+    </Suspense>
+  );
+}
+
+function UserProfile() {
+  const { user, loading, error } = useUser();  // Custom hook
+  if (loading) return <Spinner />;
+  if (error) return <ErrorMessage error={error} />;
+  return <UserCard user={user} />;
+}
+
+WHY: Small, focused components are easier to test, reuse, and maintain
+```
+
 ### Atomic Design
 
 ```
