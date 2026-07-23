@@ -55,14 +55,18 @@ interface TokenPayload {
 }
 
 function generateAccessToken(payload: TokenPayload): string {
-  return jwt.sign(payload, process.env.JWT_SECRET, {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET environment variable is required');
+  return jwt.sign(payload, secret, {
     expiresIn: '15m',
     algorithm: 'HS256',
   });
 }
 
 function generateRefreshToken(userId: string): string {
-  return jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, {
+  const secret = process.env.JWT_REFRESH_SECRET;
+  if (!secret) throw new Error('JWT_REFRESH_SECRET environment variable is required');
+  return jwt.sign({ userId }, secret, {
     expiresIn: '7d',
     algorithm: 'HS256',
   });
@@ -70,7 +74,9 @@ function generateRefreshToken(userId: string): string {
 
 // Verify token
 function verifyAccessToken(token: string): TokenPayload {
-  return jwt.verify(token, process.env.JWT_SECRET) as TokenPayload;
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET environment variable is required');
+  return jwt.verify(token, secret) as TokenPayload;
 }
 
 // Token refresh flow

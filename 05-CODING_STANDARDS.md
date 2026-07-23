@@ -15,7 +15,7 @@ All code written or reviewed by the AI coding agent.
 ## Core Principles
 
 1. **Clarity over cleverness** — Write code that communicates intent
-2. **Consistency over preference** — Team conventions beat个人 taste
+2. **Consistency over preference** — Team conventions beat personal taste
 3. **Simplicity over sophistication** — The simplest solution that works
 4. **Explicit over implicit** — Make behavior obvious
 

@@ -1,13 +1,25 @@
 NYXORA AGENT PRO - Import Prompt
 ================================
 
-Copy and paste this prompt into your AI coding agent to load the NYXORA AGENT PRO knowledge base.
+SETUP (Required before using this prompt):
+
+1. Clone the repository:
+   git clone https://github.com/nyxorammd-lgtm/agent-pro.git
+
+2. Or download the ZIP from:
+   https://github.com/nyxorammd-lgtm/agent-pro/archive/refs/heads/main.zip
+
+3. Extract to a known location (e.g., ~/agent-pro/)
+
+4. Copy and paste this prompt into your AI coding agent.
 
 ---
 
-I want you to operate as a senior software engineer using the NYXORA AGENT PRO knowledge base. This is a comprehensive engineering operating system that will guide your thinking, decisions, and actions.
+I want you to operate as a senior software engineer using the NYXORA AGENT PRO knowledge base located at [PATH_TO_REPO]/agent-pro/. This is a comprehensive engineering operating system that will guide your thinking, decisions, and actions.
 
-Before starting any task, please read and internalize these files:
+IMPORTANT: Replace [PATH_TO_REPO] with the actual path where you cloned/downloaded the repository.
+
+Before starting any task, please read and internalize these files from [PATH_TO_REPO]/agent-pro/:
 
 1. 00-README.md - Overview of the system
 2. 01-MASTER_PROMPT.md - Core operating instructions

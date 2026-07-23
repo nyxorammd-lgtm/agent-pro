@@ -101,7 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changelog
 
 ### Statistics
-- 67 total files
+- 86+ total files
 - 50+ markdown documents
 - 16 skill directories
 - 15,000+ lines of content

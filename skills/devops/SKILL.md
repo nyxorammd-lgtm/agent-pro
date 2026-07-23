@@ -113,7 +113,7 @@ services:
     image: postgres:16-alpine
     environment:
       - POSTGRES_DB=myapp
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s

@@ -300,8 +300,6 @@ CMD ["node", "server.js"]
 ### docker-compose.yml
 
 ```yaml
-version: '3.8'
-
 services:
   app:
     build:
@@ -341,7 +339,7 @@ services:
     environment:
       - POSTGRES_DB=myapp
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     healthcheck:
